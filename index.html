@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Weather - 날씨 앱</title>
+
+    <!-- 구글 폰트 연결 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <!-- CSS 파일 연결 -->
+    <link rel="stylesheet" href="./css/style.css">
+
+    <!-- Lucide 아이콘 연결 -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- 헤더 -->
+        <header>
+
+            <div class="logo">
+                <h1>Weather.</h1>
+                <p>당신의 하루를 준비하는 날씨</p>
+            </div>
+
+            <!-- 현재 위치 확인 버튼 -->
+            <button class="location-btn" id="location-btn"
+                aria-label="현재 위치 확인">
+                <i data-lucide="locate-fixed"></i>
+            </button>
+
+        </header>
+
+
+        <!-- 지역 검색 영역 -->
+        <div class="search-box">
+
+            <i data-lucide="search"></i>
+
+            <input type="text"
+                id="search-input"
+                placeholder="지역을 검색하세요."
+                aria-label="지역 검색">
+
+            <button id="search-btn">
+                검색
+            </button>
+
+        </div>
+
+        <!-- 지역 검색 결과 -->
+        <div id="search-results" class="search-results"></div>
+
+
+        <!-- 메인 날씨 영역 -->
+        <section class="weather-main">
+
+            <!-- 현재 지역 -->
+            <div class="location">
+
+                <i data-lucide="map-pin"></i>
+
+                <span id="location-name">
+                    위치 확인 중...
+                </span>
+
+                <span class="location-label" id="location-mode">
+                    현재 위치
+                </span>
+
+            </div>
+
+            <!-- 오늘 날짜 -->
+            <p id="today-date"></p>
+
+            <!-- 날씨 아이콘 -->
+            <div class="weather-icon" id="weather-icon">
+                <i data-lucide="cloud-sun"></i>
+            </div>
+
+            <!-- 현재 기온 -->
+            <div class="temperature" id="temperature">
+                --°C
+            </div>
+
+            <!-- 날씨 상태 -->
+            <p class="weather-description" id="description">
+                날씨를 불러오는 중...
+            </p>
+
+
+            <!-- 최고 및 최저 기온 -->
+            <div class="temp-range">
+
+                <div class="temp-item">
+
+                    <p>
+                        <i data-lucide="arrow-up"></i>
+                        최고 기온
+                    </p>
+
+                    <strong id="max-temp">--°C</strong>
+
+                </div>
+
+                <div class="temp-item">
+
+                    <p>
+                        <i data-lucide="arrow-down"></i>
+                        최저 기온
+                    </p>
+
+                    <strong id="min-temp">--°C</strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 위치 정확도 표시 -->
+        <div class="location-info">
+
+            <i data-lucide="info"></i>
+
+            <p id="accuracy">
+                위치 정보를 확인하고 있습니다.
+            </p>
+
+        </div>
+
+
+        <!-- 상세 날씨 정보 제목 -->
+        <div class="section-title">
+            <h2>오늘의 날씨 정보</h2>
+            <span>현재 기준</span>
+        </div>
+
+
+        <!-- 상세 날씨 카드 영역 -->
+        <section class="weather-grid">
+
+            <!-- 습도 -->
+            <div class="weather-card">
+
+                <div class="card-icon">
+                    <i data-lucide="droplets"></i>
+                </div>
+
+                <p>습도</p>
+                <strong id="humidity">--%</strong>
+
+            </div>
+
+            <!-- 풍속 -->
+            <div class="weather-card">
+
+                <div class="card-icon">
+                    <i data-lucide="wind"></i>
+                </div>
+
+                <p>풍속</p>
+                <strong id="wind">-- m/s</strong>
+
+            </div>
+
+            <!-- 강수량 -->
+            <div class="weather-card">
+
+                <div class="card-icon">
+                    <i data-lucide="cloud-rain"></i>
+                </div>
+
+                <p>강수량</p>
+                <strong id="rain">-- mm</strong>
+
+            </div>
+
+            <!-- 기압 -->
+            <div class="weather-card">
+
+                <div class="card-icon">
+                    <i data-lucide="gauge"></i>
+                </div>
+
+                <p>기압</p>
+                <strong id="pressure">-- hPa</strong>
+
+            </div>
+
+            <!-- 강설량 -->
+            <div class="weather-card">
+
+                <div class="card-icon">
+                    <i data-lucide="snowflake"></i>
+                </div>
+
+                <p>강설량</p>
+                <strong id="snow">-- cm</strong>
+
+            </div>
+
+            <!-- 가시거리 -->
+            <div class="weather-card">
+
+                <div class="card-icon">
+                    <i data-lucide="eye"></i>
+                </div>
+
+                <p>가시거리</p>
+                <strong id="visibility">-- km</strong>
+
+            </div>
+
+            <!-- 자외선 지수 -->
+            <div class="weather-card">
+
+                <div class="card-icon">
+                    <i data-lucide="sun"></i>
+                </div>
+
+                <p>UV 지수</p>
+                <strong id="uv">--</strong>
+
+            </div>
+
+            <!-- 파도 높이 -->
+            <div class="weather-card">
+
+                <div class="card-icon">
+                    <i data-lucide="waves"></i>
+                </div>
+
+                <p>파도 높이</p>
+                <strong id="wave">-- m</strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- 새로고침 버튼 -->
+        <button class="refresh-btn" id="refresh">
+
+            <i data-lucide="refresh-cw"></i>
+
+            날씨 새로고침
+
+        </button>
+
+
+        <!-- 하단 영역 -->
+        <footer>
+
+            <p id="update-time">
+                날씨 정보를 확인하고 있습니다.
+            </p>
+
+            <p>
+                Powered by
+                <a href="https://open-meteo.com/">
+                    Open-Meteo
+                </a>
+            </p>
+
+        </footer>
+
+    </div>
+
+
+    <!-- JavaScript 파일 연결 -->
+    <script src="./js/weather.js"></script>
+
+</body>
+
+</html>
